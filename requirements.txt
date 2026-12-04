@@ -1,0 +1,6 @@
+anthropic
+pydantic
+pandas
+scikit-learn
+pyyaml
+python-dotenv
