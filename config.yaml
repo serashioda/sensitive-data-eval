@@ -1,16 +1,6 @@
-# Eval settings (see SPEC.md)
-
-model: claude-haiku-5-5   # small, cheap model for the LLM classifier
+# config.yaml
+model: claude-haiku-5-5   # small model for classifying
 temperature: 0
-max_tokens: 512
-seed: 42                  # for the dev/test split and any sampling
-
-splits:
-  dev: 40                 # tune category definitions on these
-  test: 80                # held out; run once at the end
-
-paths:
-  categories: data/categories.yaml
-  dev: data/dev.jsonl
-  test: data/test.jsonl
-  results_dir: eval/results
+seed: 42                  # fixes the dev/test split
+dev_size: 40
+test_size: 80
