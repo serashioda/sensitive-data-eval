@@ -1,0 +1,43 @@
+# Plain-language category definitions for the LLM classifier.
+# Tune these against data/dev.jsonl only; never against the test set.
+
+PII:
+  definition: >
+    Information that identifies a specific, real person: a name together
+    with an email address, phone number, home address, date of birth, or
+    government ID such as a Social Security number. A name on its own, or
+    the word "SSN" with no number, is not PII.
+
+PCI:
+  definition: >
+    Payment card data: a full card number, alone or with its expiry date,
+    CVV, or cardholder name. Well-known test card numbers shown in
+    documentation (such as 4111 1111 1111 1111) and order or tracking IDs
+    that only look like card numbers are not PCI.
+
+PHI:
+  definition: >
+    Health information about an identifiable person: a diagnosis,
+    medication, test result, or treatment linked to a name, ID, or
+    date of birth. General health facts with no person are not PHI.
+
+Credentials:
+  definition: >
+    Secrets that grant access to a system: API keys, tokens, passwords,
+    private keys, or database connection strings with a password in them.
+    Placeholders such as YOUR_API_KEY or "changeme", and example key
+    formats shown in tutorials, are not credentials.
+
+Source code:
+  definition: >
+    Proprietary code or internal configuration: functions, scripts, or
+    config files that reveal a company's own systems, hostnames, or
+    business logic. Public open-source snippets, textbook examples, and
+    pseudocode are not source code for this category.
+
+Financial:
+  definition: >
+    Private financial information: bank account or routing numbers, an
+    individual's salary or compensation, or unreleased revenue, earnings,
+    or forecasts. Publicly reported earnings and prices listed on a
+    product page are not financial data for this category.
