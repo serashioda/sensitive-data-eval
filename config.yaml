@@ -2,5 +2,5 @@
 model: claude-haiku-5-5   # small model for classifying
 temperature: 0
 seed: 42                  # fixes the dev/test split
-dev_size: 40
-test_size: 80
+dev_size: 30
+test_size: 50
