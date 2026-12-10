@@ -15,13 +15,13 @@ Six categories plus "none," labeled multi-label (one snippet can be PII and PCI 
 | Source code | Proprietary code or internal configs | Public open-source snippets; pseudocode |
 | Financial | Bank account numbers, salaries, unreleased revenue | Public earnings figures; prices on a product page |
 
-**Size:** about 120 snippets, 1–5 sentences each: roughly 15 positives per category and 30 negatives, a third of them hard negatives. Mix formats: chat prompts, emails, log lines, code, CSV rows.
+**Size:** 80 snippets, 1–5 sentences each: about 10 positives per category and 20 with no category, plus 20 hard negatives (15 of the no-category snippets, and 5 positives that also carry a decoy). Mix formats: chat prompts, emails, log lines, code, CSV rows.
 
 **How to build it:**
 
 1. Have an LLM generate candidates per category, including hard negatives, from a short brief.
 2. The human labels every snippet. Those labels are the gold standard; the LLM only drafts the text.
-3. Split it: 40 snippets for **dev** (tune definitions on these) and 80 for **test** (held out, run once at the end).
+3. Split it: 30 snippets for **dev** (tune definitions on these) and 50 for **test** (held out, run once at the end).
 
 **Format (JSONL, one snippet per line):**
 
@@ -104,13 +104,12 @@ sensitive-data-eval/
   SPEC.md                # this file
   config.yaml            # model, temperature, seed, split sizes
   data/categories.yaml   # plain-language definitions
-  data/dev.jsonl         # 40 snippets for tuning
-  data/test.jsonl        # 80 held-out snippets
+  data/dev.jsonl         # 30 snippets for tuning
+  data/test.jsonl        # 50 held-out snippets
   classifiers/regex_baseline.py
   classifiers/llm_classifier.py
   eval/run_eval.py       # runs both classifiers, writes metrics
   eval/results/          # metrics CSV and error-analysis markdown
   mcp_server.py          # optional
-```
 
 Keep the API key in an environment variable (`ANTHROPIC_API_KEY` in `.env`), never in the repo. All data is synthetic.
