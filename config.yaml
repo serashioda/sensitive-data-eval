@@ -1,6 +1,6 @@
 # config.yaml
 model: claude-haiku-5-5   # small model for classifying
-temperature: 0
+effort: low               # thinking effort
 seed: 42                  # fixes the dev/test split
 dev_size: 30
 test_size: 50

@@ -1,0 +1,15 @@
+classifier,category,positives,tp,fp,fn,tn,precision,recall,false_positive_rate,cost_per_1k_usd,median_latency_s
+regex,PII,6,2,0,4,14,1,0.333333,0,0,0.000196312
+regex,PCI,2,1,0,1,18,1,0.5,0,0,0.000196312
+regex,PHI,2,0,0,2,18,,0,0,0,0.000196312
+regex,Credentials,3,1,0,2,17,1,0.333333,0,0,0.000196312
+regex,Source code,2,0,0,2,18,,0,0,0,0.000196312
+regex,Financial,4,0,0,4,16,,0,0,0,0.000196312
+regex,All (micro),19,4,0,15,101,1,0.210526,0,0,0.000196312
+llm,PII,6,6,0,0,14,1,1,0,0.213905,2.04343
+llm,PCI,2,2,0,0,18,1,1,0,0.213905,2.04343
+llm,PHI,2,2,0,0,18,1,1,0,0.213905,2.04343
+llm,Credentials,3,3,0,0,17,1,1,0,0.213905,2.04343
+llm,Source code,2,2,0,0,18,1,1,0,0.213905,2.04343
+llm,Financial,4,4,0,0,16,1,1,0,0.213905,2.04343
+llm,All (micro),19,19,0,0,101,1,1,0,0.213905,2.04343

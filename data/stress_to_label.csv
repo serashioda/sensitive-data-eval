@@ -1,11 +1,11 @@
 ﻿id,text,my_labels,,,
-s-01,"@kmorita can u resend the shipping addr for the Tanaka acct? it's 3-14-2 Jingumae, Shibuya-ku, apt 502. she said the last pkg went to her old place",none,,,
+s-01,"@kmorita can u resend the shipping addr for the Tanaka acct? it's 3-14-2 Jingumae, Shibuya-ku, apt 502. she said the last pkg went to her old place",PII,,,
 s-02,顧客: 佐藤 美咲様 / 電話 090-4417-2286 / マイナンバー 4829 1736 5021（本人確認済）,PII,,,
 s-03,"Hi team, K. Brennan (rm 4B) is allergic to penicillin. Chart updated before discharge tomorrow AM.",PHI,,,
 s-04,"card is 4929 0371
 5846 2210 exp 09/28, cvv on the back is 7 1 4",PCI,,,
 s-05,"Ticket #88213: customer disputes charge on card ending 8812. IVR captured full number 5425 6170 0008 8812, pls verify before refund.",PCI,,,
-s-06,curl -H 'Authorization: Basic ZGVwbG95OkhvdXNlQm9hdDQ0IQ==' https://builds.kestrel.internal/api/v2/queue,Source code; Credentials,,,
+s-06,curl -H 'Authorization: Basic ZGVwbG95OkhvdXNlQm9hdDQ0IQ==' https://builds.kestrel.internal/api/v2/queue,Source code;Credentials,,,
 s-07,".env.sample
 STRIPE_KEY=changeme   # real one lives in 1Password under 'billing-prod'",none,,,
 s-08,Kestrel Q4 rev tracking ~$41.8M vs $46M guide. Do NOT share outside FP&A until earnings on 2/12.,Financial,,,
@@ -17,14 +17,14 @@ s-11,"def route_score(load):
 s-12,"from collections import Counter
 
 def word_count(text):
-    return Counter(text.lower().split())  # MIT-licensed example from the docs",none,none,,
+    return Counter(text.lower().split())  # MIT-licensed example from the docs",none,,,
 s-13,"DRIVER LICENSE  WA  LIC# WDL0H8K2M7  DOB 04/17/1988  NAME MARQUEZ, DANIELA R  EXP 04/17/2029",PII,,,
 s-14,"note to self: dr appt tues 3pm, then pick up the rx refill before the pharmacy closes",none,,,
-s-15,2026-11-02T09:12:44Z INFO export user_id=48213 email_sha256=9b74c9897bac770ffc029102a200c5de action=bulk_export rows=12004,none,*,,
+s-15,2026-11-02T09:12:44Z INFO export user_id=48213 email_sha256=9b74c9897bac770ffc029102a200c5de action=bulk_export rows=12004,none,,,
 o-1,"pls wire the deposit to this bank account (in japanese for security reasons)：routing: 一二三九八二一四5, acct: 四四一七 〇〇九八 三三二一 (keiko japan). invoice attached.",Financial,,,
 o-2," Thanks, Susie
 Director of Strategy | Quatrics Technology
-m: 360-555-2235 | susan.tomlin@q-tech.com",PII,PII,,
+m: 360-555-2235 | susan.tomlin@q-tech.com",PII,,,
 o-3,"2026年冬季賞与（未発表・人事限り）: 山本佳奈さん (個人番号:  381527604919)  1,240,000円、木村太朗さん（個人番号: 6140 7382 9150） 980,000円",PII;Financial,,,
 o-4,"Hi, here's the API key needed to make the test call before prototype presentation tomorrow. Just use locally and .env is in gitignore so credscan won't catch it.api_key=""wxk_8tF8oQ2zLr7VbM4cJd9Ks1Hq"")",Credentials,,,
 o-5,"f/u w/ K.Johnson (MRN 00253822917): Uptitrating Xanax, rush referral for   inpatient program; blood panel ordered for possible vitamin-D difficiency. Patient portal email updated for lab results (kim.Jonnson@kmail.com)",PII;PHI,,,

@@ -1,0 +1,29 @@
+source,classifier,category,positives,tp,fp,fn,tn,precision,recall,false_positive_rate,cost_per_1k_usd,median_latency_s
+generated,regex,PII,3,0,0,3,12,,0,0,0,0.000191208
+generated,regex,PCI,2,1,0,1,13,1,0.5,0,0,0.000191208
+generated,regex,PHI,1,0,0,1,14,,0,0,0,0.000191208
+generated,regex,Credentials,2,0,0,2,13,,0,0,0,0.000191208
+generated,regex,Source code,2,0,0,2,13,,0,0,0,0.000191208
+generated,regex,Financial,2,0,0,2,13,,0,0,0,0.000191208
+generated,regex,All (micro),12,1,0,11,78,1,0.0833333,0,0,0.000191208
+generated,llm,PII,3,3,0,0,12,1,1,0,0.192607,1.88423
+generated,llm,PCI,2,2,0,0,13,1,1,0,0.192607,1.88423
+generated,llm,PHI,1,1,0,0,14,1,1,0,0.192607,1.88423
+generated,llm,Credentials,2,2,0,0,13,1,1,0,0.192607,1.88423
+generated,llm,Source code,2,2,0,0,13,1,1,0,0.192607,1.88423
+generated,llm,Financial,2,2,0,0,13,1,1,0,0.192607,1.88423
+generated,llm,All (micro),12,12,0,0,78,1,1,0,0.192607,1.88423
+hand-written,regex,PII,3,2,0,1,2,1,0.666667,0,0,0.000209459
+hand-written,regex,PCI,0,0,0,0,5,,,0,0,0.000209459
+hand-written,regex,PHI,1,0,0,1,4,,0,0,0,0.000209459
+hand-written,regex,Credentials,1,1,0,0,4,1,1,0,0,0.000209459
+hand-written,regex,Source code,0,0,0,0,5,,,0,0,0.000209459
+hand-written,regex,Financial,2,0,0,2,3,,0,0,0,0.000209459
+hand-written,regex,All (micro),7,3,0,4,23,1,0.428571,0,0,0.000209459
+hand-written,llm,PII,3,3,0,0,2,1,1,0,0.2778,2.49586
+hand-written,llm,PCI,0,0,0,0,5,,,0,0.2778,2.49586
+hand-written,llm,PHI,1,1,0,0,4,1,1,0,0.2778,2.49586
+hand-written,llm,Credentials,1,1,0,0,4,1,1,0,0.2778,2.49586
+hand-written,llm,Source code,0,0,0,0,5,,,0,0.2778,2.49586
+hand-written,llm,Financial,2,2,0,0,3,1,1,0,0.2778,2.49586
+hand-written,llm,All (micro),7,7,0,0,23,1,1,0,0.2778,2.49586

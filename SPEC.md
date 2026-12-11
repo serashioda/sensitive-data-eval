@@ -35,7 +35,7 @@ Six categories plus "none," labeled multi-label (one snippet can be PII and PCI 
 
 Run two classifiers on the same snippets so the results have a comparison point.
 
-**1. Pattern baseline (regex).** Emails, phone numbers, SSN format, card numbers with a Luhn checksum, AWS key format (`AKIA` plus 16 characters), private-key headers, and password-like assignments. There's no rule for PHI or source code; that gap is part of the story.
+**1. Pattern baseline (regex).** Emails, phone numbers, SSN format, card numbers with a Luhn checksum, AWS key format (`AKIA` plus 16 characters), private-key headers, and password-like assignments. There's no rule for PHI, source code, or financial data; that gap is part of the story.
 
 **2. LLM classifier from plain-language definitions.** Each category is a short definition in a YAML file, the way a customer would write it. The model returns labels, the text span that triggered each one, and a confidence score.
 
@@ -61,7 +61,7 @@ Text:
 {snippet}
 ```
 
-Use a small, cheap model (set in `config.yaml`) with temperature 0. Tune only the definitions, and only against the dev set.
+Use a small, cheap model with low effort (both set in `config.yaml`). Tune only the definitions, and only against the dev set.
 
 ## Metrics and eval
 
@@ -81,7 +81,7 @@ Score each category separately, since one overall accuracy number hides the cate
 | PHI | — | — |  |  |  |
 | Credentials |  |  |  |  |  |
 | Source code | — | — |  |  |  |
-| Financial |  |  |  |  |  |
+| Financial | — | — |  |  |  |
 
 **Error analysis:** list the five worst misses and five worst false alarms, each with a one-line reason (for example, "tutorial key flagged as a real credential").
 
@@ -104,7 +104,7 @@ Python 3.11, the Anthropic SDK, pydantic for the JSON output, pandas, and scikit
 sensitive-data-eval/
   README.md              # goal, results table, ship thresholds, what I learned
   SPEC.md                # this file
-  config.yaml            # model, temperature, seed, split sizes
+  config.yaml            # model, effort, seed, split sizes
   data/categories.yaml   # plain-language definitions
   data/dev.jsonl         # 30 snippets for tuning
   data/test.jsonl        # 50 held-out snippets
