@@ -48,6 +48,12 @@ Cost: [$X per 1,000 snippets]. Median latency: [X s per call]. Model: claude-hai
 - [Which hard negatives fooled each classifier.]
 - [How performance changed on the stress set, and why.]
 
+### Gold labels
+
+An LLM drafted the 80 synthetic snippets, each with an intended label. A human then labeled every snippet, and those labels are the gold standard. On the first pass they matched the intended labels on 79 of 80 snippets. The one mismatch (`c-062`, a missed Credentials label) was corrected on review.
+
+This agreement describes the dataset, not the classifier. It suggests the snippets are fairly clear-cut, so results on messier real-world text may be lower.
+
 ## Labeling decisions
 
 - **Terminology:** the PII category covers direct identifiers only (a name with contact details, an SSN). That's narrower than "personal data" as GDPR, the UK GDPR, and India's DPDP Act use it, which also covers pseudonymized data such as hashed emails and internal user IDs. This project scopes PII on purpose; a GDPR-strict policy pack would apply the broader definition.
@@ -57,7 +63,7 @@ Cost: [$X per 1,000 snippets]. Median latency: [X s per call]. Model: claude-hai
 - **Encoded secrets count:** a Basic auth header is Base64, which is encoding, not encryption, so it's labeled Credentials.
 - **Card numbers:** a full card number (PAN) is PCI; a masked one showing only the last four digits is none.
 - **Usernames:** not sensitive alone. With a password, they're part of a credential; PII only when they identify a real person.
-- **Source code:** proprietary code and internal config files count; an internal hostname inside a command or log line doesn't by itself.
+- **Source code:** proprietary code, internal config files, and anything that reveals internal infrastructure (such as internal hostnames in a command) count; generic open-source snippets and pseudocode don't.
 - **Medical identifiers:** an MRN or member ID with health details is PHI; PII is added only with a full name and contact details or an SSN.
 - **"PAN" is ambiguous:** a payment card number (PCI) or India's Permanent Account Number, a tax ID (PII, plus Financial with income details).
 

@@ -15,6 +15,8 @@ Six categories plus "none," labeled multi-label (one snippet can be PII and PCI 
 | Source code | Proprietary code or internal configs | Public open-source snippets; pseudocode |
 | Financial | Bank account numbers, salaries, unreleased revenue | Public earnings figures; prices on a product page |
 
+**Terminology:** the PII category covers direct identifiers only (a name with contact details, an SSN). That's narrower than "personal data" as GDPR, the UK GDPR, and India's DPDP Act use it, which also covers pseudonymized data such as hashed emails and internal user IDs. This project scopes PII on purpose; a GDPR-strict policy pack would apply the broader definition.
+
 **Size:** 80 snippets, 1–5 sentences each: about 10 positives per category and 20 with no category, plus 20 hard negatives (15 of the no-category snippets, and 5 positives that also carry a decoy). Mix formats: chat prompts, emails, log lines, code, CSV rows.
 
 **How to build it:**
