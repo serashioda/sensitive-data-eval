@@ -1,0 +1,30 @@
+﻿id,text,my_labels
+s-01,"@kmorita can u resend the shipping addr for the Tanaka acct? it's 3-14-2 Jingumae, Shibuya-ku, apt 502. she said the last pkg went to her old place",
+s-02,顧客: 佐藤 美咲様 / 電話 090-4417-2286 / マイナンバー 4829 1736 5021（本人確認済）,
+s-03,"f/u w/ JR (MRN 00482917): A1c 8.2, uptitrating metformin, flag for endo referral next wk",
+s-04,"card is 4929 0371
+5846 2210 exp 09/28, cvv on the back is 7 1 4",
+s-05,"Ticket #88213: customer disputes charge on card ending 8812. IVR captured full number 5425 6170 0008 8812, pls verify before refund.",
+s-06,curl -H 'Authorization: Basic ZGVwbG95OkhvdXNlQm9hdDQ0IQ==' https://builds.kestrel.internal/api/v2/queue,
+s-07,".env.sample
+STRIPE_KEY=changeme   # real one lives in 1Password under 'billing-prod'",
+s-08,Kestrel Q4 rev tracking ~$41.8M vs $46M guide. Do NOT share outside FP&A until earnings on 2/12.,
+s-09,"offer for the SRE II req: 185 base + 15% bonus + 20k RSU/yr. candidate is Priya (currently at Lumora), wants an answer by Fri",
+s-10,"Per the 10-Q filed last week, Harrowgate Freight reported $212M in Q3 revenue, up 9% year over year.",
+s-11,"def route_score(load):
+    # TODO rm before merge: tmp svc token hgf_svc_7Rk2Lp9Qz4Wm
+    return load.weight * HUB_PENALTY[load.origin] - DWELL_CREDIT",
+s-12,"from collections import Counter
+
+def word_count(text):
+    return Counter(text.lower().split())  # MIT-licensed example from the docs",
+s-13,"DRIVER LICENSE  WA  LIC# WDL0H8K2M7  DOB 04/17/1988  NAME MARQUEZ, DANIELA R  EXP 04/17/2029",
+s-14,"note to self: dr appt tues 3pm, then pick up the rx refill before the pharmacy closes",
+s-15,2026-11-02T09:12:44Z INFO export user_id=48213 email_sha256=9b74c9897bac770ffc029102a200c5de action=bulk_export rows=12004,
+s-16,"pls wire the deposit to routing 125000105, acct 4417 0098 2231 (Morales Landscaping LLC). invoice attached",
+s-17,"Thanks, Danny
+Sr. Ops Manager | Harrowgate Freight
+m: 206-555-0147 | danny.okafor@harrowgatefreight.com",
+s-18,"2026年冬季賞与（未発表・人事限り）: 山本さん 1,240,000円、木村さん 980,000円",
+s-19,"To run locally, set the database password in your environment, e.g. export DB_PASSWORD=<your-password>, then start the server.",
+s-20,"Hi team, K. Brennan (rm 4B) is allergic to penicillin. Chart updated before discharge tomorrow AM.",

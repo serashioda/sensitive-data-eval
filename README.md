@@ -2,6 +2,8 @@
 
 Small LLM classifier for sensitive data. Measures its precision, recall, and false-positive rate per category on a labeled test set, then compares it to a pattern-matching baseline. All data is synthetic.
 
+**Status (Dec 10, 2026):** dataset built and hand-labeled (80 core + 20 stress snippets); regex baseline and LLM classifier in progress. Results coming this week.
+
 ## Goal
 
 Can a model classify sensitive data from plain-language category definitions, the way a customer would write them, and how does it compare to traditional pattern matching (regex)? The project measures accuracy per category, not overall, because one overall number hides the categories that fail. It also proposes where each category is accurate enough to enforce and where it should only monitor.
@@ -10,10 +12,12 @@ Categories: PII, PCI, PHI, Credentials, Source code, Financial (multi-label; a s
 
 ## Data
 
-- **Core set:** 80 synthetic snippets generated from a brief, plus [N] hand-written ones, each labeled by me without seeing the intended labels. About 10 positives per category and 20 hard negatives (decoys such as documented test card numbers and placeholder keys). Split [30] dev / [N] test with a fixed seed; definitions were tuned on dev only.
-- **Stress set:** 20 messier, more realistic snippets (Slack shorthand, clinical abbreviations, a Japanese record, a card number split across lines, an encoded password, codenamed financials), including hand-written cases based on patterns I've seen at work. Reported separately; never used for tuning.
+- **Core set:** 80 synthetic snippets generated from a brief, each labeled by me without seeing the intended labels. About 10 positives per category and 20 hard negatives (decoys such as documented test card numbers and placeholder keys). Split 30 dev / 50 test with a fixed seed; definitions will be tuned on dev only.
+- **Stress set:** 20 messier, realistic snippets: 15 generated (s-01 to s-15) and 5 I wrote based on patterns I've seen at work (o-1 to o-5). Reported separately; never used for tuning.
 
 ## How to run
+
+*The eval scripts are being built; these commands will work once the classifier is in.*
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -24,7 +28,7 @@ python eval/run_eval.py --split test
 
 ## Results
 
-[Fill from eval/results/ after the held-out test run.]
+Coming with the first test run.
 
 | Category | Regex precision | Regex recall | LLM precision | LLM recall | LLM false-positive rate |
 | --- | --- | --- | --- | --- | --- |
@@ -36,17 +40,15 @@ python eval/run_eval.py --split test
 | Financial |  |  |  |  |  |
 | **Stress set (all categories)** |  |  |  |  |  |
 
-Cost: [$X per 1,000 snippets]. Median latency: [X s per call]. Model: claude-haiku-5-5, temperature 0.
+Model: claude-haiku-5-5, temperature 0.
 
 ## Ship thresholds
 
-[In my own words: which categories I'd enforce (e.g., precision of at least 0.95) and which I'd keep in Monitor mode, and why false positives decide whether customers keep enforcement on.]
+Coming with the first test run.
 
 ## What I learned
 
-- [Label disagreements: where my labels differed from the generator's intent, and whether the snippet or the definition was unclear.]
-- [Which hard negatives fooled each classifier.]
-- [How performance changed on the stress set, and why.]
+Coming with the first test run.
 
 ### Gold labels
 
